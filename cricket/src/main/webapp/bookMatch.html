@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Seats</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  text-align: center;
+  padding: 20px;
+}
+.stage {
+  background: #333;
+  color: white;
+  width: 400px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 35px);
+  gap: 6px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.seat {
+  background-color: #90ee90;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.seat.selected {
+  background-color: #007bff;
+  color: white;
+}
+.seat.booked {
+  background-color: #777;
+  color: white;
+  cursor: not-allowed;
+}
+button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  background-color: orange;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover {
+  background-color: darkorange;
+}
+</style>
+</head>
+<body>
+  <h2>Select Your Seats</h2>
+  <div class="stage">STAGE</div>
+  <div id="seatContainer" class="seat-grid"></div>
+  <p id="selectedSeats"></p>
+  <button onclick="bookSelectedSeats()">Book Ticket</button>
+
+<script>
+const rows = "ABCDEFGHIJKLMNOP";
+const cols = 16;
+let selectedSeats = [];
+
+const params = new URLSearchParams(window.location.search);
+const matchName = params.get("match");
+const stadium = params.get("stadium");
+const date = params.get("date");
+const time = params.get("time");
+const category = params.get("category");
+
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("CheckLoginServlet", { credentials: "include" })
+    .then(res => res.text())
+    .then(isLoggedIn => {
+      if (isLoggedIn.trim() !== "true") {
+        alert("Please login first!");
+        window.location.href = "login.html";
+      } else {
+        loadSeats();
+      }
+    });
+});
+
+function loadSeats() {
+  fetch(`GetBookedSeatsServlet?match=${matchName}&stadium=${stadium}&date=${date}&time=${time}`, { credentials: "include" })
+    .then(res => res.json())
+    .then(booked => renderSeats(booked))
+    .catch(err => console.error(err));
+}
+
+function renderSeats(booked) {
+  const container = document.getElementById("seatContainer");
+  container.innerHTML = "";
+  rows.split("").forEach(r => {
+    for (let c = 1; c <= cols; c++) {
+      const seatId = r + c;
+      const seat = document.createElement("div");
+      seat.classList.add("seat");
+      seat.textContent = seatId;
+      if (booked.includes(seatId)) {
+        seat.classList.add("booked");
+      } else {
+        seat.addEventListener("click", () => toggleSeat(seat, seatId));
+      }
+      container.appendChild(seat);
+    }
+  });
+}
+
+function toggleSeat(el, id) {
+  if (el.classList.contains("selected")) {
+    el.classList.remove("selected");
+    selectedSeats = selectedSeats.filter(s => s !== id);
+  } else {
+    el.classList.add("selected");
+    selectedSeats.push(id);
+  }
+  document.getElementById("selectedSeats").innerText =
+    "Selected Seats: " + selectedSeats.join(", ");
+}
+
+function bookSelectedSeats() {
+  if (selectedSeats.length === 0) {
+    alert("Please select at least one seat!");
+    return;
+  }
+
+  fetch("BookSeatsServlet", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `seats=${selectedSeats.join(",")}&match=${matchName}&stadium=${stadium}&date=${date}&time=${time}&category=${category}`
+  })
+  .then(res => res.text())
+  .then(msg => {
+    alert(msg);
+    location.reload();
+  })
+  .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>

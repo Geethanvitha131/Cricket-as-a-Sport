@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Your Cricket Ticket 🎟️</title>
+<style>
+body {
+  background: #f0f6ff;
+  font-family: Arial, sans-serif;
+}
+.container {
+  width: 400px;
+  margin: 60px auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+h2 {
+  text-align: center;
+  color: #007bff;
+}
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 15px;
+}
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+button {
+  margin-top: 20px;
+  width: 100%;
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background: #0056b3;
+}
+.total {
+  color: green;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Book Your Cricket Ticket 🎟️</h2>
+  <form id="bookingForm">
+    <label>Match:</label>
+    <input type="text" id="match" placeholder="e.g. India vs Australia" required>
+
+    <label>Select Stadium:</label>
+    <select id="stadium">
+      <option>Wankhede Stadium</option>
+      <option>Eden Gardens</option>
+      <option>Chinnaswamy Stadium</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="date" required>
+
+    <label>Time:</label>
+    <input type="time" id="time" required>
+
+    <label>Category:</label>
+    <select id="category">
+      <option>VIP - ₹1500</option>
+      <option>Platinum - ₹1200</option>
+      <option>Gold - ₹1000</option>
+      <option>Silver - ₹800</option>
+      <option>Bronze - ₹500</option>
+    </select>
+
+    <div class="total" id="cost">Total Cost: ₹1500</div>
+    <button type="submit">Proceed to Seat Selection</button>
+  </form>
+</div>
+
+<script>
+const categorySelect = document.getElementById("category");
+const costDisplay = document.getElementById("cost");
+categorySelect.addEventListener("change", () => {
+  const price = categorySelect.value.match(/₹(\d+)/)[1];
+  costDisplay.textContent = "Total Cost: ₹" + price;
+});
+
+document.getElementById("bookingForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const match = document.getElementById("match").value;
+  const stadium = document.getElementById("stadium").value;
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+  const category = document.getElementById("category").value;
+
+  window.location.href = `bookMatch.html?match=${encodeURIComponent(match)}&stadium=${encodeURIComponent(stadium)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}&category=${encodeURIComponent(category)}`;
+});
+</script>
+</body>
+</html>

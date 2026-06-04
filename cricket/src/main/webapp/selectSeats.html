@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            text-align: center;
+            padding: 20px;
+        }
+        .stage {
+            background: #333;
+            color: white;
+            width: 400px;
+            margin: 0 auto;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(16, 35px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+        .seat {
+            background-color: #90ee90;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+        .seat.selected {
+            background-color: #007bff;
+            color: white;
+        }
+        .seat.booked {
+            background-color: #777;
+            color: white;
+            cursor: not-allowed;
+        }
+        button {
+            padding: 10px 25px;
+            background-color: orange;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: darkorange;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Select Your Seats</h2>
+    <div class="stage">STAGE</div>
+    <div id="seatGrid" class="seat-grid"></div>
+    <button onclick="bookSelectedSeats()">Book Selected Seats</button>
+
+    <script>
+        const rows = "ABCDEFGHIJKLMNP";  // Row labels (A, B, C... M, N, P)
+        const cols = 16;  // Number of columns (1-16)
+        let selectedSeats = [];  // Array to hold selected seats
+
+        // Create the seat grid dynamically
+        function createSeatGrid() {
+            const gridContainer = document.getElementById('seatGrid');
+
+            // Create seat divs (A1, A2, B1, B2...)
+            rows.split("").forEach(row => {
+                for (let col = 1; col <= cols; col++) {
+                    const seatId = row + col;
+                    const seatDiv = document.createElement('div');
+                    seatDiv.classList.add('seat');
+                    seatDiv.textContent = seatId;
+                    seatDiv.dataset.id = seatId; // For targeting in JS
+                    seatDiv.onclick = () => toggleSeat(seatId, seatDiv);
+                    gridContainer.appendChild(seatDiv);
+                }
+            });
+        }
+
+        // Toggle seat selection
+        function toggleSeat(seatId, seatDiv) {
+            if (seatDiv.classList.contains('booked')) {
+                return;  // Can't select booked seats
+            }
+
+            if (seatDiv.classList.contains('selected')) {
+                seatDiv.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(seat => seat !== seatId);
+            } else {
+                seatDiv.classList.add('selected');
+                selectedSeats.push(seatId);
+            }
+        }
+
+        // Book selected seats
+        function bookSelectedSeats() {
+            if (selectedSeats.length === 0) {
+                alert("Please select at least one seat.");
+                return;
+            }
+            alert("Seats booked: " + selectedSeats.join(", "));
+            // Logic to handle booking can be added here (e.g., sending selected seats to backend)
+        }
+
+        // Fetch already booked seats from the backend and mark them as booked
+        fetch("GetBookedSeatsServlet")
+            .then(res => res.json())
+            .then(bookedSeats => {
+                bookedSeats.forEach(seatId => {
+                    const seat = document.querySelector(`[data-id='${seatId}']`);
+                    if (seat) {
+                        seat.classList.add("booked");
+                    }
+                });
+            })
+            .catch(() => alert("Error fetching booked seats"));
+
+        // Initialize seat grid on page load
+        createSeatGrid();
+    </script>
+
+</body>
+</html>

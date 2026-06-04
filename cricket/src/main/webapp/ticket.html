@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Your Cricket Ticket</title>
+  <style>
+    body {
+      background-color: #f5faff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .container {
+      background: white;
+      width: 420px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #007bff;
+    }
+    input, select, button {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Book Your Cricket Ticket 🎟️</h2>
+    <label>Match:</label>
+    <select id="match">
+      <option value="">-- Select Match --</option>
+      <option>India vs Australia</option>
+      <option>India vs Pakistan</option>
+      <option>India vs England</option>
+      <option>India vs South Africa</option>
+    </select>
+
+    <label>Stadium:</label>
+    <select id="stadium">
+      <option value="">-- Select Stadium --</option>
+      <option>Wankhede Stadium</option>
+      <option>Eden Gardens</option>
+      <option>Chinnaswamy Stadium</option>
+      <option>Chepauk Stadium</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="date">
+
+    <label>Time:</label>
+    <select id="time">
+      <option value="">-- Select Time Slot --</option>
+      <option>14:00</option>
+      <option>18:00</option>
+      <option>20:00</option>
+    </select>
+
+    <label>Category:</label>
+    <select id="category">
+      <option>VIP - ₹1500</option>
+      <option>Premium - ₹1000</option>
+      <option>General - ₹500</option>
+    </select>
+
+    <button onclick="proceed()">Proceed to Seat Selection</button>
+  </div>
+
+  <script>
+    function proceed() {
+      const match = document.getElementById("match").value;
+      const stadium = document.getElementById("stadium").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const category = document.getElementById("category").value;
+
+      if (!match || !stadium || !date || !time) {
+        alert("Please select all details!");
+        return;
+      }
+
+      // Redirect to seat selection
+      window.location.href = `bookMatch.html?match=${encodeURIComponent(match)}&stadium=${encodeURIComponent(stadium)}&date=${encodeURIComponent(date)}&time=${encodeURIComponent(time)}&category=${encodeURIComponent(category)}`;
+    }
+  </script>
+</body>
+</html>

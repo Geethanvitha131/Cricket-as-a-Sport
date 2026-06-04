@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Official Websites</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: violet;
+        }
+        select, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+    </style>
+    <script>
+        function goToWebsite() {
+            let website = document.getElementById("cricketSites").value;
+            if (website) {
+                window.location.href = website;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Select a Cricket Official Website</h2>
+    <select id="cricketSites">
+        <option value="">--Choose a website--</option>
+        <option value="https://www.icc-cricket.com/" target="_blank">ICC Official Website</option>
+        <option value="https://www.bcci.tv/" target="_blank">BCCI Official Website</option>
+        <option value="https://www.ecb.co.uk/" target="_blank">ECB Official Website</option>
+        <option value="https://www.cricket.com.au/" target="_blank">Cricket Australia</option>
+        <option value="https://www.cricketwestindies.org/" target="_blank">Cricket West Indies</option>
+    </select>
+    <br>
+    <button onclick="goToWebsite()">Go</button>
+    <br>
+    <img src="images/boards.jpg" width="500" height="400" alt="Cricket Boards">
+</body>
+</html>

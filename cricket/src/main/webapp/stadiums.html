@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Famous Cricket Stadiums</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+
+  header {
+    background: linear-gradient(to right, cadetblue, cadetblue);
+    color: white;
+    padding: 30px;
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2.8em;
+  }
+
+  .stadium-section {
+    padding: 40px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .stadium-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    max-width: 330px;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s;
+  }
+
+  .stadium-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .stadium-card img.round {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .stadium-card img.hex {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+  }
+
+  .stadium-card img.oval {
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .stadium-card h3 {
+    margin-top: 15px;
+    color: #1e3c72;
+  }
+
+  .stadium-card p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #1e3c72;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏟️ Iconic Cricket Stadiums Around the World</h1>
+</header>
+
+<section class="stadium-section">
+
+  <div class="stadium-card">
+    <img src="images/lords.jpeg" alt="Lords" class="round">
+    <h3>Lord’s Cricket Ground</h3>
+    <p><strong>Location:</strong> London, England<br>
+       Known as the "Home of Cricket", Lord’s has hosted historic matches since 1814. It has a unique slope and prestigious honors board.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/mcg.png" alt="MCG" class="hex">
+    <h3>Melbourne Cricket Ground</h3>
+    <p><strong>Location:</strong> Melbourne, Australia<br>
+       One of the world’s largest stadiums, MCG is famous for Boxing Day Tests and has a capacity of over 100,000.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/eden.jpeg" alt="Eden Gardens" class="oval">
+    <h3>Eden Gardens</h3>
+    <p><strong>Location:</strong> Kolkata, India<br>
+       Called the "Mecca of Indian Cricket", it has witnessed epic matches and holds immense emotional value for Indian fans.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/wanderers.jpeg" alt="Wanderers" class="round">
+    <h3>Wanderers Stadium</h3>
+    <p><strong>Location:</strong> Johannesburg, South Africa<br>
+       Site of the legendary 438 run chase. Known for its fast pitch and electric atmosphere.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/narendra_modi.jpeg" alt="Narendra Modi Stadium" class="hex">
+    <h3>Narendra Modi Stadium</h3>
+    <p><strong>Location:</strong> Ahmedabad, India<br>
+       World's largest cricket stadium with a seating capacity of 132,000. Modern design with LED lighting and great view from all angles.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/galle.jpeg" alt="Galle" class="oval">
+    <h3>Galle International Stadium</h3>
+    <p><strong>Location:</strong> Galle, Sri Lanka<br>
+       A picturesque stadium located by the ocean, known for spinning pitches and passionate Sri Lankan fans.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/chinnaswamy.jpeg" alt="Chinnaswamy" class="round">
+    <h3>M. Chinnaswamy Stadium</h3>
+    <p><strong>Location:</strong> Bengaluru, India<br>
+       A batting-friendly venue, often sees high-scoring thrillers. Home of Royal Challengers Bangalore in IPL.</p>
+  </div>
+
+  <div class="stadium-card">
+    <img src="images/gabbai.jpeg" alt="Gabba" class="hex">
+    <h3>The Gabba</h3>
+    <p><strong>Location:</strong> Brisbane, Australia<br>
+       Known for bounce and pace, this fortress was unbeaten for Australia for decades until India’s famous 2021 win.</p>
+  </div>
+
+</section>
+
+<footer>
+  © 2025 Cricket Legacy. All Rights Reserved.
+</footer>
+
+</body>
+</html>

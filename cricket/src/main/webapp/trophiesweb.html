@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cricket Trophies & Legacy</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, palevioletred);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.3em;
+    }
+
+    .trophy-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    .trophy-card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      padding: 20px;
+      max-width: 300px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .trophy-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .trophy-card img.round {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .trophy-card img.hex {
+      width: 150px;
+      height: 150px;
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .trophy-card img.oval {
+      width: 160px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .trophy-card h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .trophy-card p {
+      font-size: 0.95em;
+      color: #555;
+    }
+
+    .video-section {
+      margin: 60px auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .video-section h2 {
+      font-size: 2em;
+      color: #203a43;
+      margin-bottom: 20px;
+    }
+
+    .floating-video {
+      width: 320px;
+      height: 180px;
+      border-radius: 15px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    video {
+      width: 90%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    video:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #203a43;
+      color: #fff;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏏 Cricket's Glorious Trophies</h1>
+    <p>Celebrating the most iconic tournaments and the stories they tell</p>
+  </header>
+
+  <section class="trophy-section">
+
+    <div class="trophy-card">
+      <img src="images/team.jpg" class="round" alt="Cricket World Cup">
+      <h3>ICC Cricket World Cup</h3>
+      <p>The most prestigious ODI tournament held every 4 years, first played in 1975.</p>
+    </div>
+
+    <div class="trophy-card">
+      <img src="images/india.jpeg" class="hex" alt="T20 World Cup">
+      <h3>ICC T20 World Cup</h3>
+      <p>High-octane, fast-paced tournament celebrating global T20 excellence since 2007.</p>
+    </div>
+
+    <div class="trophy-card">
+      <img src="images/champion.webp" class="oval" alt="Champions Trophy">
+      <h3>Champions Trophy</h3>
+      <p>Known as the 'Mini World Cup', this elite tournament ran from 1998 to 2017.</p>
+    </div>
+
+    <div class="trophy-card">
+      <img src="images/testc.webp" class="round" alt="World Test Championship">
+      <h3>World Test Championship</h3>
+      <p>The ultimate challenge for Test supremacy, introduced to revive long-format cricket.</p>
+    </div>
+
+    <div class="trophy-card">
+      <img src="images/ashes.jpeg" class="hex" alt="The Ashes">
+      <h3>The Ashes</h3>
+      <p>Historic rivalry between England and Australia dating back to 1882. Pure cricket legacy.</p>
+    </div>
+
+  </section>
+
+  <section class="video-section">
+    <h2>📺 Watch: History of Cricket Trophies</h2>
+    <video 
+      src="images/Most Valuable Cricket Trophies in the World.mp4"
+      controls
+      autoplay
+      muted
+      loop
+      poster="images/thumb.jpg">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <footer>
+    © 2025 Cricket Classics. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

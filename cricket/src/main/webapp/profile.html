@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+.profile-container {
+  background: #fff;
+  width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  padding: 30px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+.profile-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+.profile-pic {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: url('images/usericon.png') center/cover no-repeat, #e0e0e0;
+  margin: 0 auto 15px;
+  position: relative;
+}
+.profile-pic::after {
+  content: '📷';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #007bff;
+  color: white;
+  border-radius: 50%;
+  font-size: 14px;
+  padding: 5px;
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+button {
+  padding: 10px 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#editBtn { background-color: #007bff; width: 48%; }
+#saveBtn { background-color: #28a745; width: 48%; display: none; }
+#logoutBtn { background-color: #dc3545; width: 100%; margin-top: 10px; }
+#dashboardBtn { background-color: #6c63ff; width: 100%; margin-top: 10px; }
+
+button:hover { opacity: 0.9; }
+.button-row {
+  display: flex;
+  justify-content: space-between;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="profile-container">
+  <div class="profile-pic"></div>
+  <h2>My Profile</h2>
+  <form id="profileForm" onsubmit="return false;">
+    <input type="text" id="name" name="name" placeholder="Full Name" readonly>
+    <input type="text" id="phone" name="phone" placeholder="Phone" readonly>
+    <input type="date" id="dob" name="dob" readonly>
+    <select id="gender" name="gender" disabled>
+      <option value="">Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+    <input type="email" id="email" name="email" placeholder="Email" readonly>
+
+    <div class="button-row">
+      <button id="editBtn" type="button" onclick="enableEdit()">Edit</button>
+      <button id="saveBtn" type="button" onclick="updateProfile()">Save</button>
+    </div>
+
+    <button id="logoutBtn" type="button" onclick="logout()">Sign Out</button>
+    <button id="dashboardBtn" type="button" onclick="openDashboard()">User Dashboard</button>
+  </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("http://localhost:8083/cricket/ProfileServlet", {
+    credentials: "include"
+  })
+  .then(res => res.text())
+  .then(data => {
+    if (data === "NOT_LOGGED_IN") {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    } else if (data === "NOT_FOUND" || data === "ERROR") {
+      alert("Error fetching profile!");
+    } else {
+      const parts = data.split(",");
+      document.getElementById("name").value = parts[0];
+      document.getElementById("phone").value = parts[1];
+      document.getElementById("dob").value = parts[2];
+      document.getElementById("gender").value = parts[3];
+      document.getElementById("email").value = parts[4];
+    }
+  })
+  .catch(() => alert("Error fetching profile"));
+});
+
+function enableEdit() {
+  document.getElementById("name").readOnly = false;
+  document.getElementById("phone").readOnly = false;
+  document.getElementById("dob").readOnly = false;
+  document.getElementById("gender").disabled = false;
+
+  document.getElementById("editBtn").style.display = "none";
+  document.getElementById("saveBtn").style.display = "inline-block";
+}
+
+function updateProfile() {
+  const formData = new URLSearchParams();
+  formData.append("name", document.getElementById("name").value);
+  formData.append("phone", document.getElementById("phone").value);
+  formData.append("dob", document.getElementById("dob").value);
+  formData.append("gender", document.getElementById("gender").value);
+
+  fetch("http://localhost:8083/cricket/UpdateProfileServlet", {
+    method: "POST",
+    body: formData,
+    credentials: "include"
+  })
+  .then(res => res.text())
+  .then(msg => {
+    if (msg === "SUCCESS") {
+      alert("Profile updated successfully!");
+      document.getElementById("saveBtn").style.display = "none";
+      document.getElementById("editBtn").style.display = "inline-block";
+      document.getElementById("name").readOnly = true;
+      document.getElementById("phone").readOnly = true;
+      document.getElementById("dob").readOnly = true;
+      document.getElementById("gender").disabled = true;
+    } else {
+      alert("Update failed!");
+    }
+  })
+  .catch(() => alert("Error updating profile"));
+}
+
+function logout() {
+  fetch("http://localhost:8083/cricket/LogoutServlet", {
+    credentials: "include"
+  })
+  .then(res => res.text())
+  .then(msg => {
+    if (msg === "LOGGED_OUT") {
+      alert("Logged out successfully!");
+      window.location.replace("geethanvitha.html");
+    } else {
+      alert("Logout failed. Please try again.");
+    }
+  })
+  .catch(() => alert("Error logging out"));
+}
+
+function openDashboard() {
+  window.location.href = "http://localhost:8083/cricket/GetUserTicketsServlet";
+}
+
+// Prevent accessing profile after logout using back button
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+</script>
+
+</body>
+</html>

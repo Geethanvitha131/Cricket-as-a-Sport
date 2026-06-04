@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cricket Ticket Payment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e3f2fd;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .form-box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 400px;
+      margin: auto;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #1976d2;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #1976d2;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cost-box {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Book Your Cricket Ticket 🎟️</h2>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label for="match">Match:</label>
+    <input type="text" id="match" placeholder="e.g. India vs Australia">
+
+    <label for="stadium">Select Stadium:</label>
+    <select id="stadium">
+      <option value="Wankhede">Wankhede Stadium</option>
+      <option value="Eden">Eden Gardens</option>
+      <option value="MCG">Melbourne Cricket Ground</option>
+    </select>
+
+    <label for="date">Date:</label>
+    <input type="date" id="date">
+
+    <label for="time">Time:</label>
+    <input type="time" id="time">
+
+    <label for="tickets">No. of Tickets:</label>
+    <input type="number" id="tickets" min="1" value="1">
+
+    <label for="category">Category:</label>
+    <select id="category">
+      <option value="VIP">VIP - ₹1500</option>
+      <option value="Premium">Premium - ₹1000</option>
+      <option value="Regular">Regular - ₹500</option>
+    </select>
+
+    <div class="cost-box" id="totalCost">Total Cost: ₹1500</div>
+
+    <button onclick="bookNow()">Book Ticket</button>
+  </div>
+
+  <script>
+    const ticketInput = document.getElementById("tickets");
+    const categorySelect = document.getElementById("category");
+    const costDisplay = document.getElementById("totalCost");
+
+    function updateCost() {
+      const category = categorySelect.value;
+      const count = parseInt(ticketInput.value) || 0;
+      let pricePerTicket = category === "VIP" ? 1500 : category === "Premium" ? 1000 : 500;
+      costDisplay.textContent = `Total Cost: ₹${count * pricePerTicket}`;
+    }
+
+    ticketInput.addEventListener("input", updateCost);
+    categorySelect.addEventListener("change", updateCost);
+
+    function bookNow() {
+      const data = {
+        name: document.getElementById("name").value,
+        match: document.getElementById("match").value,
+        stadium: document.getElementById("stadium").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        tickets: parseInt(document.getElementById("tickets").value),
+        category: document.getElementById("category").value
+      };
+
+      if (!data.name || !data.match || !data.date || !data.time || !data.tickets) {
+        alert("Please fill all details.");
+        return;
+      }
+
+      localStorage.setItem("bookingData", JSON.stringify(data));
+      window.location.href = "ticket.html";
+    }
+
+    updateCost();
+  </script>
+</body>
+</html>

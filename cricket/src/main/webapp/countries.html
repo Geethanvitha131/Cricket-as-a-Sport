@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cricket Playing Nations</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+
+    .scroll-container {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 30px 0;
+      background-color: #fff;
+      position: relative;
+    }
+
+    .scroll-images {
+      display: inline-block;
+      animation: scroll 20s linear infinite;
+    }
+
+    .country {
+      display: inline-block;
+      text-align: center;
+      margin: 0 30px;
+    }
+
+    .country img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .country-name {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .info-section {
+      padding: 40px 20px;
+      background-color: #e8eef3;
+    }
+
+    .info-box {
+      max-width: 800px;
+      margin: auto;
+      margin-bottom: 40px;
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .info-box h2 {
+      color: #203a43;
+    }
+
+    .info-box p {
+      font-size: 1em;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #203a43;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏏 Cricket Playing Nations</h1>
+    <p>Explore the proud cricketing nations of the world</p>
+  </header>
+
+  <div class="scroll-container">
+  <div class="scroll-images">
+    <div class="country">
+      <img src="images/indian.webp" alt="India">
+      <div class="country-name">India</div>
+    </div>
+    <div class="country">
+      <img src="images/australian.jpeg" alt="Australia">
+      <div class="country-name">Australia</div>
+    </div>
+    <div class="country">
+      <img src="images/england.jpeg" alt="England">
+      <div class="country-name">England</div>
+    </div>
+    <div class="country">
+      <img src="images/pakistan.jpeg" alt="Pakistan">
+      <div class="country-name">Pakistan</div>
+    </div>
+    <div class="country">
+      <img src="images/newzealand.jpeg" alt="New Zealand">
+      <div class="country-name">New Zealand</div>
+    </div>
+    <div class="country">
+      <img src="images/southafrica.jpeg" alt="South Africa">
+      <div class="country-name">South Africa</div>
+    </div>
+    <div class="country">
+      <img src="images/srilanka.jpeg" alt="Sri Lanka">
+      <div class="country-name">Sri Lanka</div>
+    </div>
+    <div class="country">
+      <img src="images/bangladesh.jpeg" alt="Bangladesh">
+      <div class="country-name">Bangladesh</div>
+    </div>
+    <div class="country">
+      <img src="images/afghanistan.jpeg" alt="Afghanistan">
+      <div class="country-name">Afghanistan</div>
+    </div>
+    <div class="country">
+      <img src="images/westindies.jpeg" alt="West Indies">
+      <div class="country-name">West Indies</div>
+    </div>
+  </div>
+</div>
+  
+
+ <section class="details-section">
+    <h2>📖 Know the Nations</h2>
+
+    <div class="country-detail">
+      <h3>India 🇮🇳</h3>
+      <p>India is a cricket-obsessed nation with a rich history in the game. From the days of Kapil Dev to the modern dominance of players like Virat Kohli and Rohit Sharma, India has become a superpower in all formats. The IPL has further globalized Indian cricket.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>Australia 🇦🇺</h3>
+      <p>Australia's competitive spirit and deep cricketing structure have made them the most successful World Cup team. Legends like Don Bradman, Ricky Ponting, and Shane Warne have shaped the country's legacy.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>England 🏴</h3>
+      <p>As the birthplace of cricket, England boasts traditions like The Ashes. After years of near misses, they won their maiden ODI World Cup in 2019 and have embraced an aggressive style in recent years.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>Pakistan 🇵🇰</h3>
+      <p>Pakistan’s cricketing identity revolves around raw talent, passion, and unpredictability. Their 1992 World Cup triumph remains iconic, and their bowlers have always instilled fear with pace and swing.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>South Africa 🇿🇦</h3>
+      <p>Often called the ‘nearly men’ of cricket, South Africa have had brilliant players but elusive silverware. Their athleticism and discipline are world-class.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>New Zealand 🇳🇿</h3>
+      <p>The Black Caps are admired for their sportsmanship and teamwork. With steady performance across formats, they’ve built a strong modern identity and won the first ICC World Test Championship in 2021.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>Sri Lanka 🇱🇰</h3>
+      <p>Sri Lanka's golden generation in the 90s made them world champions in 1996. Players like Jayasuriya, Sangakkara, and Muralitharan have left an unforgettable mark.</p>
+    </div>
+
+    <div class="country-detail">
+      <h3>Afghanistan 🇦🇫</h3>
+      <p>Afghanistan’s rise in international cricket is nothing short of a miracle. Their spinners dominate T20 leagues, and the team brings excitement every time they take the field.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Cricket Nations Gallery. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Results</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: #002244;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .menu {
+      background: #e2e2e2;
+      padding: 10px 20px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: #007BFF;
+    }
+
+    #search-results {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .match-card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .flags-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+      animation: bounceIn 1.2s ease-in-out;
+    }
+
+    .flags-container img {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      object-fit: cover;
+      animation: float 3s infinite ease-in-out;
+    }
+
+    .match-card h3 {
+      margin: 0;
+      color: #222;
+      text-align: center;
+    }
+
+    .match-card p {
+      color: #555;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>BIGGEST RIVALRY 💥🔥</h1>
+  </div>
+
+  <div class="menu">
+    <a href="geethanvitha.html">⬅ Go Back</a>
+  </div>
+
+  <div id="search-results"></div>
+
+  <script>
+    const matches = [
+      {
+        title: "India vs Australia - ODI",
+        flags: [
+          "https://flagcdn.com/w320/in.png",
+          "https://flagcdn.com/w320/au.png"
+        ],
+        desc: "A fierce modern-day battle known for thrilling finishes and top performances."
+      },
+      {
+        title: "Pakistan vs England - Test",
+        flags: [
+          "https://flagcdn.com/w320/pk.png",
+          "https://flagcdn.com/w320/gb.png"
+        ],
+        desc: "Historic test rivalry filled with drama and spin battles."
+      },
+      {
+        title: "South Africa vs West Indies - T20",
+        flags: [
+          "https://flagcdn.com/w320/za.png",
+          "https://upload.wikimedia.org/wikipedia/commons/0/07/Cricket_West_Indies_flag.svg"
+        ],
+        desc: "Power-packed T20 battles filled with sixes and explosive cricket."
+      },
+      {
+        title: "New Zealand vs Sri Lanka - ODI",
+        flags: [
+          "https://flagcdn.com/w320/nz.png",
+          "https://flagcdn.com/w320/lk.png"
+        ],
+        desc: "Balanced ODI clashes featuring swing bowling and elegant strokeplay."
+      },
+      {
+        title: "Bangladesh vs Afghanistan - Test",
+        flags: [
+          "https://flagcdn.com/w320/bd.png",
+          "https://flagcdn.com/w320/af.png"
+        ],
+        desc: "A growing rivalry with emerging cricket nations battling hard."
+      },
+      {
+        title: "India vs Pakistan - T20 World Cup",
+        flags: [
+          "https://flagcdn.com/w320/in.png",
+          "https://flagcdn.com/w320/pk.png"
+        ],
+        desc: "The most electrifying T20 rivalry in cricket history!"
+      },
+      {
+        title: "Australia vs England - Ashes Test",
+        flags: [
+          "https://flagcdn.com/w320/au.png",
+          "https://flagcdn.com/w320/gb.png"
+        ],
+        desc: "The legendary Ashes — over 100 years of unmatched test cricket rivalry."
+      }
+    ];
+
+    function getQuery() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('query')?.toLowerCase() || "";
+    }
+
+    function displayResults() {
+      const query = getQuery();
+      const resultsDiv = document.getElementById("search-results");
+
+      if (query.trim() === "") {
+        resultsDiv.innerHTML = "<p>No search query provided.</p>";
+        return;
+      }
+
+      const filteredMatches = matches.filter(match =>
+        match.title.toLowerCase().includes(query)
+      );
+
+      if (filteredMatches.length === 0) {
+        resultsDiv.innerHTML = "<p>No matches found.</p>";
+      } else {
+        resultsDiv.innerHTML = "<h2>🔥 Rivalry Between...</h2>";
+        filteredMatches.forEach(match => {
+          resultsDiv.innerHTML += `
+            <div class="match-card">
+              <div class="flags-container">
+                <img src="${match.flags[0]}" alt="Team 1">
+                <img src="${match.flags[1]}" alt="Team 2">
+              </div>
+              <h3>${match.title}</h3>
+              <p>${match.desc}</p>
+            </div>
+          `;
+        });
+      }
+    }
+
+    window.onload = displayResults;
+  </script>
+</body>
+</html>
